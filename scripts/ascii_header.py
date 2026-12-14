@@ -35,19 +35,26 @@ BG, FG, DIM = "#1a1b26", "#c0caf5", "#565f89"
 BLUE, PURPLE, CYAN, GREEN, YELLOW, RED, ORANGE = (
     "#7aa2f7", "#bb9af7", "#7dcfff", "#9ece6a", "#e0af68", "#f7768e", "#ff9e64")
 
-# koi colours: shiroji (white), hi (red), sumi (black), yamabuki gold, asagi blue
+# koi colours: shiroji (white), hi (red), sumi (black), yamabuki gold.
+# Body colours come in three tones: 1 = bright core, 2 = mid, 3 = rim (shifted hue),
+# which gives each fish a glossy, lit-from-above look.
 PALETTE = {
-    "w": "#f6f2ea", "r": "#ec3b1f", "k": "#101014",
-    "g": "#f2c230", "G": "#fff3a6", "y": "#d9a514",
-    "a": "#7f9fc4", "A": "#56789f", "p": "#c9d6e6",
-    "e": "#141414",
-    # fins: same colours, see-through
-    "fw": "#f6f2ea", "fr": "#ff6b45", "fk": "#2a2a30", "fg": "#ffd75e", "fa": "#9fb7d6",
+    "w1": "#ffffff", "w2": "#fff1e4", "w3": "#ffbfa3",
+    "r1": "#ff6a2b", "r2": "#ff2d1f", "r3": "#d4145a",
+    "k1": "#2c2f4f", "k2": "#121225", "k3": "#5a5fc9",
+    "g1": "#fff59a", "g2": "#ffcc1f", "g3": "#ff8a1a",
+    "a1": "#a8c8ff", "a2": "#7f9fe4", "a3": "#5a6fd8",
+    "G": "#ffffff", "e": "#0d0d14",
+    # fins: see-through
+    "fw": "#ffe3d6", "fr": "#ff7a4d", "fk": "#6a70ff", "fg": "#ffd23f", "fa": "#9fb7ff",
+    "ft": "#ff8fb3",
     # pond
-    "lp": "#3f9b4f", "lP": "#6cc35e", "fl": "#ff8fc0", "fy": "#ffe066", "rp": "#3f7f8f",
+    "lp": "#23b26a", "lP": "#8af07a", "lv": "#c8ff5c", "fl": "#ff5fae", "fL": "#ffc2e2",
+    "fy": "#ffe24a", "rp1": "#5fe8f5", "rp2": "#38a8ff", "rp3": "#a98bff", "pt": "#ff9ccf",
 }
-SEE_THROUGH = {"fw", "fr", "fk", "fg", "fa"}
-FIN_OPACITY = 0.62
+SEE_THROUGH = {"fw", "fr", "fk", "fg", "fa", "ft"}
+TONED = {"w", "r", "k", "g", "a"}
+FIN_OPACITY = 0.78
 
 
 # ---- maths helpers ----------------------------------------------------------
@@ -180,19 +187,19 @@ def body_colour(variety, sig, v, r, c, tau):
             return "w"
         return "k"
     if variety == "ogon":        # metallic gold: a sheen band sweeps down the body
-        if math.sin(sig * 22 - tau * 2 * math.pi * 6 + v * 2.5) > 0.82:
+        if math.sin(sig * 22 - tau * 2 * math.pi * 6 + v * 2.5) > 0.86:
             return "G"
-        return "g" if (r + c) % 3 else "y"
+        return "g"
     if variety == "asagi":       # blue-grey netted back, red cheeks and lower flanks, pale head
         if sig < 0.1:
-            return "r" if abs(v) > 0.7 else "p"
+            return "r" if abs(v) > 0.7 else "w"
         if abs(v) > 0.68:
             return "r"
-        return "A" if (r + 2 * c) % 4 == 0 else "a"
+        return "a"
     return "w"
 
 
-FIN = {"kohaku": "fw", "sanke": "fw", "showa": "fk", "ogon": "fg", "asagi": "fr"}
+FIN = {"kohaku": "fr", "sanke": "fw", "showa": "fk", "ogon": "fg", "asagi": "fr"}
 TAIL = {"kohaku": "fw", "sanke": "fw", "showa": "fw", "ogon": "fg", "asagi": "fa"}
 
 
@@ -227,7 +234,7 @@ def make_koi():
     ]
 
 
-PADS = ((168, 7, 4.4, 2.4, True), (9, 28, 3.6, 0.7, False), (100, 31, 2.6, 4.2, False))  # col, row, radius, notch angle, lotus
+PADS = ((168, 7, 4.4, 2.4, True), (9, 28, 3.8, 0.7, True), (100, 31, 2.6, 4.2, False))  # col, row, radius, notch angle, lotus
 
 
 def lily_pads():
@@ -242,25 +249,29 @@ def lily_pads():
                 if d < 1 and abs((ang - notch + math.pi) % (2 * math.pi) - math.pi) > 0.25:
                     vein = abs(math.sin(ang * 4)) < 0.18 and d > 0.2
                     cells[(r, c)] = ("%" if d > 0.85 else ("-" if vein else "#"),
-                                     "lP" if d > 0.85 or vein else "lp")
+                                     "lP" if d > 0.85 else ("lv" if vein else "lp"))
         if flower:
-            for dc, dr, ch, cl in ((0, -2, "^", "fl"), (-2, -1, "(", "fl"), (2, -1, ")", "fl"),
-                                   (-1, -1, "*", "fl"), (1, -1, "*", "fl"), (0, -1, "@", "fy"),
-                                   (-3, 0, "<", "fl"), (3, 0, ">", "fl"), (-1, 0, "*", "fl"),
-                                   (0, 0, "*", "fl"), (1, 0, "*", "fl")):
+            for dc, dr, ch, cl in ((0, -2, "^", "fL"), (-2, -1, "(", "fl"), (2, -1, ")", "fl"),
+                                   (-1, -1, "*", "fL"), (1, -1, "*", "fL"), (0, -1, "@", "fy"),
+                                   (-3, 0, "<", "fl"), (3, 0, ">", "fl"), (-1, 0, "*", "fL"),
+                                   (0, 0, "*", "fl"), (1, 0, "*", "fL"), (-2, 0, "*", "fl"),
+                                   (2, 0, "*", "fl")):
                 cells[(pr + dr, pc + dc - 3)] = (ch, cl)
     return cells
 
 
 def ripples():
-    out, seed = [], 7
-    for _ in range(ROWS):
-        line = []
-        for _ in range(COLS):
+    """Sparse wavelets in three water colours."""
+    grid = [[" "] * COLS for _ in range(ROWS)]
+    cls = [[None] * COLS for _ in range(ROWS)]
+    seed = 7
+    for r in range(ROWS):
+        for c in range(COLS):
             seed = (seed * 1103515245 + 12345) & 0x7FFFFFFF
-            line.append("~" if seed % 61 == 0 else " ")
-        out.append("".join(line).rstrip())
-    return out
+            if seed % 47 == 0:
+                grid[r][c] = "~" if seed % 3 else "-"
+                cls[r][c] = ("rp1", "rp2", "rp3")[(seed >> 5) % 3]
+    return grid, cls
 
 
 def render_frame(kois, tau, pads):
@@ -302,8 +313,11 @@ def render_frame(kois, tau, pads):
                     v = side * d / hw if hw else 0
                     ch = shade(d / hw)
                     cl = body_colour(koi.variety, sig, v, r, c, tau)
+                    if cl in TONED:
+                        rr = d / hw
+                        cl += "1" if rr < 0.42 else ("2" if rr < 0.8 else "3")
                     if 0.045 < sig < 0.085 and 0.45 < d / hw < 0.95:
-                        ch, cl = "o", ("w" if cl == "k" else "e")          # eyes
+                        ch, cl = "o", ("w1" if cl.startswith("k") else "e")          # eyes
                     elif 0.3 < sig < 0.62 and d / hw < 0.18:
                         ch = "!" if koi.variety == "ogon" else "|"       # dorsal fin from above
                 elif sig >= 0.76:
@@ -312,7 +326,8 @@ def render_frame(kois, tau, pads):
                     fw = L * (0.026 + 0.12 * u ** 0.85)
                     fork = u > 0.55 and d < L * 0.09 * ((u - 0.55) / 0.45) ** 1.3
                     if d <= fw and not fork:
-                        ch, cl = ("~" if d / fw > 0.55 else ("=" if u < 0.4 else "%")), TAIL[koi.variety]
+                        ch = "~" if d / fw > 0.55 else ("=" if u < 0.4 else "%")
+                        cl = "ft" if (u > 0.7 and koi.variety != "ogon") else TAIL[koi.variety]
                 elif 0.14 < sig < 0.42 and d > hw:
                     # pectoral fins: swept back from just behind the head
                     out = d - hw
@@ -338,7 +353,7 @@ def pads_svg(pads):
         cx, cy, R = PX0 + (pc + 0.5) * CW, PY0 + (pr + 0.45) * LH, rad * LH + 1
         a0, a1 = notch - 0.25, notch + 0.25
         out.append(f'<path d="M{cx:.1f} {cy:.1f}L{cx + R * math.cos(a1):.1f} {cy + R * math.sin(a1):.1f}'
-                   f'A{R:.1f} {R:.1f} 0 1 1 {cx + R * math.cos(a0):.1f} {cy + R * math.sin(a0):.1f}Z" fill="#1d4632"/>')
+                   f'A{R:.1f} {R:.1f} 0 1 1 {cx + R * math.cos(a0):.1f} {cy + R * math.sin(a0):.1f}Z" fill="#12543a"/>')
     grid = [[" "] * COLS for _ in range(ROWS)]
     cls = [[None] * COLS for _ in range(ROWS)]
     for (r, c), (ch, cl) in pads.items():
@@ -410,13 +425,17 @@ def build(still=None) -> str:
       f'width="{W}" height="{H}" role="img" '
       f'aria-label="Isaack Joshua: a terminal showing an ASCII koi pond and a profile card">')
     p(f"""<defs>
-  <linearGradient id="pond" x1="0" y1="0" x2="0.4" y2="1">
-    <stop offset="0" stop-color="#1f5967"/><stop offset="1" stop-color="#0e2f3a"/>
+  <linearGradient id="pond" x1="0" y1="0" x2="0.5" y2="1">
+    <stop offset="0" stop-color="#0f8f9c"/><stop offset="0.5" stop-color="#0b5f8f"/><stop offset="1" stop-color="#1d2a78"/>
   </linearGradient>
-  <radialGradient id="glow" cx="0.3" cy="0.25" r="0.7">
-    <stop offset="0" stop-color="#7dcfff" stop-opacity="0.16"/><stop offset="1" stop-color="#7dcfff" stop-opacity="0"/>
+  <radialGradient id="glow" cx="0.22" cy="0.15" r="0.6">
+    <stop offset="0" stop-color="#8ff8ff" stop-opacity="0.35"/><stop offset="1" stop-color="#8ff8ff" stop-opacity="0"/>
   </radialGradient>
-  <linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="#ec3b1f"/><stop offset="0.5" stop-color="{ORANGE}"/><stop offset="1" stop-color="#f2c230"/></linearGradient>
+  <radialGradient id="warm" cx="0.85" cy="0.95" r="0.55">
+    <stop offset="0" stop-color="#ff5fae" stop-opacity="0.28"/><stop offset="1" stop-color="#ff5fae" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="rim" x1="0" x2="1"><stop offset="0" stop-color="#5fe8f5"/><stop offset="0.5" stop-color="#a98bff"/><stop offset="1" stop-color="#ff5fae"/></linearGradient>
+  <linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="#ff2d1f"/><stop offset="0.35" stop-color="#ff8a1a"/><stop offset="0.7" stop-color="#ffcc1f"/><stop offset="1" stop-color="#ff5fae"/></linearGradient>
   <clipPath id="clip"><rect {box} rx="14"/></clipPath>
 </defs>
 <style>
@@ -430,9 +449,11 @@ def build(still=None) -> str:
   @keyframes blink {{ 50% {{ opacity: 0 }} }}
   .drift {{ animation: drift 7s ease-in-out infinite alternate; }}
   @keyframes drift {{ from {{ transform: translate(-5px, 0) }} to {{ transform: translate(5px, 2px) }} }}
-  .ring {{ fill: none; stroke: #9fd8e6; stroke-width: 1.2; opacity: 0; transform-box: fill-box; transform-origin: center; animation: ring 6s ease-out infinite; }}
-  @keyframes ring {{ 0% {{ opacity: .55; transform: scale(.2) }} 70% {{ opacity: 0; transform: scale(1.6) }} 100% {{ opacity: 0 }} }}
-  .key {{ fill: {BLUE}; font-weight: 700 }} .val {{ fill: {FG} }} .dim {{ fill: {DIM} }}
+  .ring {{ fill: none; stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center; animation: ring 6s ease-out infinite; }}
+  @keyframes ring {{ 0% {{ opacity: .8; transform: scale(.2) }} 70% {{ opacity: 0; transform: scale(1.6) }} 100% {{ opacity: 0 }} }}
+  .petal {{ font-size: 11px; font-weight: 700; animation: petal 26s linear infinite; }}
+  @keyframes petal {{ 0% {{ transform: translate(0, 0) rotate(0deg) }} 25% {{ transform: translate({POND_W * 0.27:.0f}px, 14px) }} 50% {{ transform: translate({POND_W * 0.55:.0f}px, -6px) }} 75% {{ transform: translate({POND_W * 0.82:.0f}px, 12px) }} 100% {{ transform: translate({POND_W + 40:.0f}px, 0) }} }}
+  .key {{ font-weight: 700 }} .val {{ fill: {FG} }} .dim {{ fill: {DIM} }}
   {css_cls}
 </style>""")
     # window chrome
@@ -446,14 +467,13 @@ def build(still=None) -> str:
 
     # pond
     p('<g clip-path="url(#clip)">')
-    p(f'<rect {box} fill="url(#pond)"/><rect {box} fill="url(#glow)"/>')
+    p(f'<rect {box} fill="url(#pond)"/><rect {box} fill="url(#glow)"/><rect {box} fill="url(#warm)"/>')
     p('<g class="pond drift">')
-    for r, line in enumerate(ripples()):
-        if line.strip():
-            p(f'<text x="{PX0}" y="{PY0 + (r + 1) * LH - 2:.0f}" class="rp" style="opacity:.45">{line}</text>')
+    p(f'<g style="opacity:.6">{rows_svg(*ripples(), PX0, PY0)}</g>')
     p("</g>")
     for i, (rx, ry, rr) in enumerate(((140, 70, 26), (520, 220, 34), (330, 250, 22), (720, 90, 24), (600, 40, 18))):
-        p(f'<circle class="ring" cx="{PX0 + rx}" cy="{PY0 + ry}" r="{rr}" style="animation-delay:{i * 1.5}s"/>')
+        col = ("#5fe8f5", "#ff9ccf", "#a98bff", "#ffe24a", "#8af07a")[i % 5]
+        p(f'<circle class="ring" cx="{PX0 + rx}" cy="{PY0 + ry}" r="{rr}" stroke="{col}" style="animation-delay:{i * 1.5}s"/>')
     p('<g class="pond">')
     for k in ([still] if still is not None else range(FRAMES)):
         grid, cls = render_frame(kois, k / FRAMES, {})
@@ -464,21 +484,26 @@ def build(still=None) -> str:
             p(f'<g class="f" style="animation-delay:{DUR * k / FRAMES:.3f}s">{body}</g>')
     p("</g>")
     p(pads_svg(pads))
+    # sakura petals drifting across the surface, above everything
+    for i, (py, ch, col, dl) in enumerate(((40, "*", "#ff9ccf", 0), (120, "o", "#ffc2e2", -7), (200, "*", "#ff5fae", -15),
+                                          (260, "\'", "#ffd6ec", -20), (85, "*", "#ffe24a", -11))):
+        p(f'<text class="petal" x="{PX0 - 30}" y="{PY0 + py}" fill="{col}" style="animation-delay:{dl}s">{escape(ch)}</text>')
     p("</g>")
-    p(f'<rect {box} rx="14" fill="none" stroke="#3b4261" stroke-width="2"/>')
+    p(f'<rect {box} rx="14" fill="none" stroke="url(#rim)" stroke-width="2"/>')
 
     # card, under the pond
     y = PY0 + POND_H + 42
     p(f'<text x="{INFO_X}" y="{y}" font-weight="700" style="font-size:24px" fill="url(#t)">Isaack Joshua</text>')
-    for i, col in enumerate(("#ec3b1f", ORANGE, "#f2c230", GREEN, CYAN, "#7f9fc4", PURPLE, "#f6f2ea")):
+    for i, col in enumerate(("#ff2d1f", "#ff8a1a", "#ffcc1f", "#8af07a", "#5fe8f5", "#38a8ff", "#a98bff", "#ff5fae")):
         p(f'<rect x="{W - 18 - 8 * 30 + i * 30 + 4}" y="{y - 14}" width="26" height="14" rx="2" fill="{col}"/>')
     y += 16
-    p(f'<line x1="{INFO_X}" y1="{y}" x2="{W - 18}" y2="{y}" stroke="{DIM}" stroke-width="1"/>')
-    for col_x, items in ((INFO_X, INFO_LEFT), (INFO_X + 400, INFO_RIGHT)):
+    p(f'<rect x="{INFO_X}" y="{y - 1}" width="{W - 18 - INFO_X}" height="2" rx="1" fill="url(#rim)"/>')
+    key_cols = ("#ff6a2b", "#ffcc1f", "#8af07a", "#5fe8f5", "#ff5fae", "#a98bff", "#38a8ff", "#ff9ccf")
+    for n, (col_x, items) in enumerate(((INFO_X, INFO_LEFT), (INFO_X + 400, INFO_RIGHT))):
         yy = y
-        for key, val in items:
+        for i, (key, val) in enumerate(items):
             yy += 25
-            p(f'<text x="{col_x}" y="{yy}"><tspan class="key">{escape(key + ":"):<11}</tspan>'
+            p(f'<text x="{col_x}" y="{yy}"><tspan class="key" fill="{key_cols[n * 4 + i]}">{escape(key + ":"):<11}</tspan>'
               f'<tspan class="val">{escape(val)}</tspan></text>')
     y += 25 * 4 + 36
     p(f'<text x="{INFO_X}" y="{y}"><tspan fill="{GREEN}">➜</tspan><tspan fill="{CYAN}">  ~ </tspan></text>')
