@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/header.svg" alt="A terminal window: an ASCII koi pond with Kohaku, Showa, Yamabuki Ogon and Asagi koi swimming under lily pads, next to a neofetch-style card for Isaack Joshua" width="100%" />
+  <img src="./assets/header.svg" alt="A terminal window: an ASCII koi pond with Kohaku, Showa and Yamabuki Ogon koi swimming under lily pads, above a neofetch-style card for Isaack Joshua" width="100%" />
 </p>
 
 <p align="center">

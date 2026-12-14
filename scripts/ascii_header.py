@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "header.svg"
 
 # ---- canvas -----------------------------------------------------------------
-W, H = 900, 450
+W, H = 900, 562
 FPS = 12
 DUR = 16.0                     # seconds per seamless loop
 FRAMES = int(FPS * DUR)
@@ -28,7 +28,7 @@ FRAMES = int(FPS * DUR)
 # pond, drawn as an ASCII grid
 PX0, PY0 = 18, 62              # top-left of the grid (px)
 CW, LH = 4.82, 8.0             # cell width / line height for an 8px monospace font
-COLS, ROWS = 97, 46
+COLS, ROWS = 179, 35
 POND_W, POND_H = COLS * CW, ROWS * LH
 
 BG, FG, DIM = "#1a1b26", "#c0caf5", "#565f89"
@@ -214,21 +214,20 @@ CX, CY = POND_W / 2, POND_H / 2
 
 
 def make_koi():
-    k1 = Path2D(lambda t: (CX + 150 * math.cos(t) + 18 * math.cos(3 * t),
-                           CY + 112 * math.sin(t) - 12 * math.sin(2 * t)))
-    k2 = Path2D(lambda t: (CX + 140 * math.sin(-t), CY + 92 * math.sin(-2 * t)))
-    k3 = Path2D(lambda t: (CX + 30 + 105 * math.cos(-t), CY - 30 + 70 * math.sin(-t)))
-    k4 = Path2D(lambda t: (CX - 20 + 120 * math.cos(t + 2) + 22 * math.cos(2 * t),
-                           CY + 35 + 92 * math.sin(t + 2)))
+    # wide, lazy loops across the pond; each koi does one lap per animation loop
+    k1 = Path2D(lambda t: (CX + 300 * math.cos(t) + 28 * math.cos(3 * t),
+                           CY + 92 * math.sin(t) - 10 * math.sin(2 * t)))
+    k2 = Path2D(lambda t: (CX + 40 + 270 * math.sin(-t), CY + 78 * math.sin(-2 * t)))
+    k3 = Path2D(lambda t: (CX - 150 + 175 * math.cos(-t) + 20 * math.cos(2 * t),
+                           CY - 5 + 70 * math.sin(-t)))
     return [
-        Koi(k1, 200, 15, 3, 0.00, "kohaku", 1),
-        Koi(k2, 180, 14, 3, 0.40, "showa", 2),
-        Koi(k3, 150, 13, 2, 0.70, "ogon", 3),
-        Koi(k4, 170, 14, 3, 0.20, "asagi", 4),
+        Koi(k1, 200, 18, 3, 0.00, "kohaku", 1),
+        Koi(k2, 185, 17, 3, 0.40, "showa", 2),
+        Koi(k3, 160, 14, 2, 0.70, "ogon", 3),
     ]
 
 
-PADS = ((86, 6, 4.2, 2.4, True), (8, 40, 3.6, 0.7, False))  # col, row, radius, notch angle, lotus
+PADS = ((168, 7, 4.4, 2.4, True), (9, 28, 3.6, 0.7, False), (100, 31, 2.6, 4.2, False))  # col, row, radius, notch angle, lotus
 
 
 def lily_pads():
@@ -373,7 +372,7 @@ def rows_svg(grid, cls, x0, y0):
 
 
 # ---- card on the right ------------------------------------------------------
-INFO_X = 500
+INFO_X = PX0
 COMMANDS = [
     "python train.py --epochs 50 --lr 3e-4",
     "git commit -m \"it works on my machine\"",
@@ -383,14 +382,15 @@ COMMANDS = [
     "./feed-the-koi --gently",
 ]
 CMD_DUR = 3.0 * len(COMMANDS)
-INFO = [
+INFO_LEFT = [
     ("Role", "ML engineer · builder"),
     ("Location", "Dar es Salaam, Tanzania"),
-    ("Shell", "python, typescript, dart"),
-    ("Interests", "deep learning, LLM agents,"),
-    ("", "MCP, on-device AI"),
-    ("Currently", "agents that know their limits"),
     ("Speaks", "English, Kiswahili"),
+    ("Shell", "python, typescript, dart"),
+]
+INFO_RIGHT = [
+    ("Interests", "deep learning, LLM agents, MCP"),
+    ("Currently", "agents that know their limits"),
     ("Stack", "pytorch, fastapi, flutter"),
     ("Motto", "ship it, don't just score it"),
 ]
@@ -452,7 +452,7 @@ def build(still=None) -> str:
         if line.strip():
             p(f'<text x="{PX0}" y="{PY0 + (r + 1) * LH - 2:.0f}" class="rp" style="opacity:.45">{line}</text>')
     p("</g>")
-    for i, (rx, ry, rr) in enumerate(((110, 80, 26), (330, 280, 34), (200, 330, 22), (380, 150, 20))):
+    for i, (rx, ry, rr) in enumerate(((140, 70, 26), (520, 220, 34), (330, 250, 22), (720, 90, 24), (600, 40, 18))):
         p(f'<circle class="ring" cx="{PX0 + rx}" cy="{PY0 + ry}" r="{rr}" style="animation-delay:{i * 1.5}s"/>')
     p('<g class="pond">')
     for k in ([still] if still is not None else range(FRAMES)):
@@ -467,20 +467,20 @@ def build(still=None) -> str:
     p("</g>")
     p(f'<rect {box} rx="14" fill="none" stroke="#3b4261" stroke-width="2"/>')
 
-    # card
-    y = PY0 + 20
+    # card, under the pond
+    y = PY0 + POND_H + 42
     p(f'<text x="{INFO_X}" y="{y}" font-weight="700" style="font-size:24px" fill="url(#t)">Isaack Joshua</text>')
-    y += 22
-    p(f'<text x="{INFO_X}" y="{y}" class="dim">{"─" * 46}</text>')
-    for key, val in INFO:
-        y += 25
-        label = f"{key}:" if key else ""
-        p(f'<text x="{INFO_X}" y="{y}"><tspan class="key">{escape(label):<11}</tspan>'
-          f'<tspan class="val">{escape(val)}</tspan></text>')
-    y += 22
     for i, col in enumerate(("#ec3b1f", ORANGE, "#f2c230", GREEN, CYAN, "#7f9fc4", PURPLE, "#f6f2ea")):
-        p(f'<rect x="{INFO_X + i * 30}" y="{y}" width="26" height="14" rx="2" fill="{col}"/>')
-    y += 50
+        p(f'<rect x="{W - 18 - 8 * 30 + i * 30 + 4}" y="{y - 14}" width="26" height="14" rx="2" fill="{col}"/>')
+    y += 16
+    p(f'<line x1="{INFO_X}" y1="{y}" x2="{W - 18}" y2="{y}" stroke="{DIM}" stroke-width="1"/>')
+    for col_x, items in ((INFO_X, INFO_LEFT), (INFO_X + 400, INFO_RIGHT)):
+        yy = y
+        for key, val in items:
+            yy += 25
+            p(f'<text x="{col_x}" y="{yy}"><tspan class="key">{escape(key + ":"):<11}</tspan>'
+              f'<tspan class="val">{escape(val)}</tspan></text>')
+    y += 25 * 4 + 36
     p(f'<text x="{INFO_X}" y="{y}"><tspan fill="{GREEN}">➜</tspan><tspan fill="{CYAN}">  ~ </tspan></text>')
     for i, cmd in enumerate(COMMANDS):
         p(f'<g class="m" style="animation-delay:{i * CMD_DUR / len(COMMANDS):.2f}s">'
