@@ -11,7 +11,7 @@ OUT = Path(__file__).resolve().parent.parent / "assets" / "header.svg"
 
 # ---- donut frames (a1k0n's donut.c, done in Python) -------------------------
 COLS, ROWS = 42, 21
-FRAMES = 48
+FRAMES = 72
 SHADES = ".,-~:;=!*#$@"
 
 
@@ -40,7 +40,7 @@ def donut(a: float, b: float) -> list[str]:
 W, H = 900, 420
 FONT = 14
 LH = 17
-DUR = 3.6  # seconds per full loop
+DUR = 10.0  # seconds per full loop
 DONUT_X, DONUT_Y = 28, 72
 INFO_X = 430
 
@@ -109,7 +109,7 @@ def build() -> str:
     p('<g fill="url(#g)">')
     for k in range(FRAMES):
         a = 2 * math.pi * k / FRAMES
-        b = 2 * math.pi * 2 * k / FRAMES
+        b = 2 * math.pi * k / FRAMES
         lines = donut(a + 1.0, b)
         delay = DUR * k / FRAMES
         p(f'<g class="f" style="animation-delay:{delay:.3f}s">')

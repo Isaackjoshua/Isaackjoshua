@@ -21,7 +21,7 @@ Most days that means **deep learning in PyTorch**, but I wander a lot: **LLM age
 
 ### 🔭 What I'm tinkering with
 
-- 🤖 **[FinPlan](https://github.com/Isaackjoshua/FinPlan)**: plug your own AI agent into a personal finance app over MCP. The agent does the thinking, and the app does the arithmetic so the numbers can't be made up.
+- 🤖 **[FinPlan](https://finplan.isaackjoshua.com/)**: plug your own AI agent into a personal finance app over MCP. The agent does the thinking, and the app does the arithmetic so the numbers can't be made up. **It's live**, so give it a try. ([code](https://github.com/Isaackjoshua/FinPlan))
 - 🌍 **[Lina](https://github.com/Isaackjoshua/Lina)**: a Swahili and English site listing verified opportunities for young Tanzanians, gathered by an LLM pipeline with humans approving every listing
 - 📚 **[Lyceum](https://github.com/Isaackjoshua/Lyceum)**: turns any LLM into a patient tutor instead of an answer machine
 - 🔧 **[Triage](https://github.com/Isaackjoshua/Triage)**: an agent that fixes broken computers and knows when to hand over to a human
