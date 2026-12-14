@@ -1,4 +1,4 @@
-# Draws the monochrome contribution snake used in the profile README.
+# Draws the Tokyo Night-coloured contribution snake used in the profile README.
 # Output lands on the `output` branch:
 #   https://raw.githubusercontent.com/Isaackjoshua/Isaackjoshua/output/snake-light.svg
 #   https://raw.githubusercontent.com/Isaackjoshua/Isaackjoshua/output/snake-dark.svg
@@ -23,10 +23,10 @@ jobs:
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
-          # Greyscale dots to match the dithered pixel header.
+          # Tokyo Night palette to match the ASCII terminal header.
           outputs: |
-            dist/snake-light.svg?color_snake=#000000&color_dots=#ebedf0,#c4c4c4,#8a8a8a,#505050,#1a1a1a
-            dist/snake-dark.svg?palette=github-dark&color_snake=#ffffff&color_dots=#161b22,#3a3a3a,#6e6e6e,#a8a8a8,#f0f0f0
+            dist/snake-light.svg?color_snake=#9d7cd8&color_dots=#ebedf0,#c9d1f5,#9aa5ce,#7aa2f7,#5a4fcf
+            dist/snake-dark.svg?palette=github-dark&color_snake=#bb9af7&color_dots=#161b22,#24283b,#3d59a1,#7aa2f7,#7dcfff
 
       - name: Push SVGs to the output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
