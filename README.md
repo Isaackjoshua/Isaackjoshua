@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="./assets/header.svg" alt="A terminal window: an ASCII koi pond with Kohaku, Showa and Yamabuki Ogon koi swimming under lily pads, above a neofetch-style card for Isaack Joshua" width="100%" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=2800&pause=1000&color=BB9AF7&center=true&vCenter=true&width=620&lines=Habari!+I'm+Isaack+%F0%9F%91%8B;I+train+models+and+build+the+things+around+them;currently+obsessed+with+agents+%2B+MCP;always+happy+to+talk+shop" alt="Habari! I'm Isaack" />
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=2800&pause=1000&color=BB9AF7&center=true&vCenter=true&width=620&lines=Habari!+I'm+Isaack+%F0%9F%91%8B;I+train+models+and+build+the+things+around+them;currently+obsessed+with+agents+%2B+MCP;always+happy+to+talk+shop" alt="Habari! I'm Isaack" />
+  <img src="./assets/header.svg" alt="A terminal window: an ASCII koi pond with Kohaku, Showa and Yamabuki Ogon koi swimming under lily pads, above a neofetch-style card for Isaack Joshua" width="100%" />
 </p>
 
 <p align="center">
