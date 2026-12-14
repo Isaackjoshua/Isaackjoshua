@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/header.svg" alt="A terminal window: a spinning ASCII donut next to a neofetch-style card for Isaack Joshua, ML engineer in Dar es Salaam" width="100%" />
+  <img src="./assets/header.svg" alt="A terminal window: an ASCII koi pond with Kohaku, Showa, Yamabuki Ogon and Asagi koi swimming under lily pads, next to a neofetch-style card for Isaack Joshua" width="100%" />
 </p>
 
 <p align="center">
