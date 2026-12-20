@@ -51,7 +51,7 @@ Most days that means **deep learning in PyTorch**, but I wander a lot: **LLM age
 
 - 🗣️ I think in Kiswahili and English, and in Python when nobody's watching
 - 📵 Favourite design constraint: *assume there's no internet.* It makes everything better.
-- 🎯 Motto: **models should ship, not
+- 🎯 Motto: **models should ship
 
 ### 📊 Activity
 
